@@ -3,7 +3,7 @@
 # Runs after every reply but only writes the first time it sees a session.
 # The model comes from the transcript because the hook input doesn't always include it.
 input=$(cat)
-printf '%s' "$input" | CLAUDE_LOG="$CLAUDE_PROJECT_DIR/claude.log" python3 -c '
+err=$(printf '%s' "$input" | CLAUDE_LOG="$CLAUDE_PROJECT_DIR/.claude/model-use.log" python3 -c '
 import json, os, sys
 from datetime import datetime
 
@@ -38,5 +38,8 @@ else:
 
 with open(log_path, "a") as f:
     f.write(f"{start}\t{model}\t{session_id}\n")
-' 2>/dev/null
+' 2>&1 >/dev/null)
+if [ -n "$err" ]; then
+  printf '[%s] project=%s\n%s\n' "$(date -Iseconds)" "${CLAUDE_PROJECT_DIR:-unset}" "$err" >> "$HOME/.claude/hooks/log-model.err"
+fi
 exit 0

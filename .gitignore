@@ -210,4 +210,4 @@ __marimo__/
 labNotebook-dhis_tools.md
 
 #clause usage log
-claude.log
+.claude/model-use.log
