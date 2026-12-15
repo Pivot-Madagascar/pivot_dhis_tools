@@ -57,9 +57,6 @@ def test_positional_args_rejected():
     with pytest.raises(TypeError):
         mod._api_auth("u", "p")
 
-
-# ---- check_dhis_connection ----
-
 # ---- _raise_for_status ----
 
 def test_raise_for_status_ok_is_silent(caplog):
