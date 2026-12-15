@@ -42,7 +42,7 @@ uv run pytest --cov=pivot_dhis_tools      # with coverage
 - Ask the user questions with the AskUserQuestion tool by default.
 - Never run git commands that change the index, commits, branches or remotes (`add`, `rm`, `restore`, `reset`, `stash`, `commit`, `checkout`, `merge`, `rebase`, `push`, `pull`, `fetch`, etc.) unless explicitly asked.
 - Run `uv run pytest -m "not live"` before considering a task finished.
-- These are partly enforced by `.claude/settings.json`: sessions start in plan mode, the git commands above require user confirmation, a `Stop` hook runs offline tests when Python files have changed, and another `Stop` hook appends one line per session (start time, model, session id, read from the transcript) to `claude.log`.
+- These are partly enforced by `.claude/settings.json`: sessions start in plan mode, the git commands above require user confirmation, a `Stop` hook runs offline tests when Python files have changed, and another `Stop` hook appends one line per session (start time, model, session id, read from the transcript) to `.claude/model-use.log`.
 
 ## Releases
 
