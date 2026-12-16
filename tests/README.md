@@ -1,6 +1,6 @@
 # Tests
 
-Tests for `pivot_dhis_tools`, run with [pytest](https://docs.pytest.org). There are two kinds:
+Tests for `pivot_dhis_tools`, run with [pytest](https://docs.pytest.org) through `uv`. There are two kinds:
 
 | Kind | Contacts a DHIS2 instance? | Needs credentials? |
 |---|---|---|
